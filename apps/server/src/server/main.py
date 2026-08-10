@@ -1,17 +1,18 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from models.secrets_model import Secret
 from pymongo.errors import DuplicateKeyError
-from schemas.secrets_schema import (
+
+from server.models.secrets_model import Secret
+from server.schemas.secrets_schema import (
     SecretByIdResponse,
     SecretCreate,
     SecretCreateResponse,
     SecretListItem,
 )
-from utils.db_lifespan import db_lifespan
-from utils.encode_decode_secret import decode_secret, encode_secret
-from utils.should_be_active import should_be_active
+from server.utils.db_lifespan import db_lifespan
+from server.utils.encode_decode_secret import decode_secret, encode_secret
+from server.utils.should_be_active import should_be_active
 
 load_dotenv()
 
