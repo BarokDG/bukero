@@ -1,10 +1,8 @@
-import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pymongo.errors import DuplicateKeyError
-
 from models.secrets_model import Secret
+from pymongo.errors import DuplicateKeyError
 from schemas.secrets_schema import (
     SecretByIdResponse,
     SecretCreate,
@@ -88,7 +86,3 @@ async def create_secret(secret: SecretCreate) -> SecretCreateResponse:
         raise HTTPException(
             status_code=400, detail="Secret with this name already exists."
         )
-
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
