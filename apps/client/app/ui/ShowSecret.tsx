@@ -13,7 +13,9 @@ function ShowSecretButton({ secretId }: { secretId: string }) {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`http://localhost:8000/secrets/${secretId}`);
+      const response = await fetch(
+        `${process.env.API_URL}/secrets/${secretId}`,
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch secret");
       }

@@ -39,7 +39,7 @@ export async function createSecret(initialState: any, data: FormData) {
     throw new Error("Invalid form data");
   }
 
-  const response = await fetch("http://localhost:8000/secrets", {
+  const response = await fetch(`${process.env.API_URL}/secrets`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

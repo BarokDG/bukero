@@ -22,7 +22,7 @@ interface Secret {
 }
 
 async function getSecrets(): Promise<Secret[]> {
-  const response = await fetch("http://localhost:8000/secrets", {
+  const response = await fetch(`${process.env.API_URL}/secrets`, {
     next: { tags: [SECRET_TAG] },
   });
   if (!response.ok) {
