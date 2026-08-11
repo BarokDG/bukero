@@ -1,3 +1,5 @@
+import os
+
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,6 +23,7 @@ app: FastAPI = FastAPI(lifespan=db_lifespan)
 
 origins = [
     "http://localhost:3000",
+    os.environ.get("API_URI"),
 ]
 
 app.add_middleware(
