@@ -7,7 +7,7 @@ from beanie import init_beanie
 from fastapi import FastAPI
 from pymongo import AsyncMongoClient
 
-from server.models.secrets_model import Secret
+from src.models.secrets_model import Secret
 
 
 @asynccontextmanager
